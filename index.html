@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pranay Sawant — Senior AI/ML Engineer</title>
-<meta name="description" content="Senior AI/ML Engineer, healthcare and enterprise AI. Multi-agent LLM systems, document AI, and computer vision running in production at UnitedHealth Group and Optum.">
+<title>Pranay Sawant | Senior AI/ML Engineer</title>
+<meta name="description" content="Senior AI/ML Engineer: generative AI, multi-agent LLM systems, document AI, deep learning and NLP for healthcare, telecom and media.">
 
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Pranay Sawant — Senior AI/ML Engineer">
-<meta property="og:description" content="Multi-agent LLM systems, document AI, and computer vision in regulated production environments.">
+<meta property="og:title" content="Pranay Sawant | Senior AI/ML Engineer">
+<meta property="og:description" content="Generative AI, multi-agent LLM systems and document AI for healthcare, telecom and media.">
 <meta property="og:url" content="https://pranaysawant.github.io/">
 <meta name="theme-color" content="#101C18">
 
@@ -256,19 +256,19 @@
 
   <div class="intro wrap">
     <h1>I build AI systems that read documents, decide what happens next, and hold up in production.</h1>
-    <p class="lede">Senior AI/ML Engineer with eleven years in software and seven in AI and ML, across healthcare, telecom, and media. My work sits on regulated workflows: multi-agent LLM systems, document extraction, and computer vision that automate 80&ndash;95% of the manual effort at volumes from 700 to 10,000 documents a day, inside HIPAA constraints and enterprise AI governance review.</p>
+    <p class="lede">Senior AI/ML Engineer with 11 years in software, 7 of them in AI/ML, across healthcare, telecom and media. Built production systems for UnitedHealth Group / Optum through Wipro: multi-agent document QA with Vision LLMs and human-in-the-loop review, a document AI pipeline handling 2,000&ndash;2,500 dental appeals a day at 92% automation, and LLM-based email routing; also built a retrieval-augmented generation (RAG) chatbot POC over internal SOPs. Earlier work includes a recommendation engine for British Telecom that cut procedural deviation by 45%, deep learning for video (face, logo and landmark detection) and classic ML for support ticket classification.</p>
     <dl class="facts">
       <div>
-        <dt>Current role</dt>
-        <dd>Senior Project Engineer (AI/ML), Wipro Limited — delivering for UnitedHealth Group and Optum</dd>
+        <dt>Most recent role</dt>
+        <dd>Senior Project Engineer (AI/ML), Wipro Limited, Jun 2021 &ndash; Oct 2026, for UnitedHealth Group / Optum and British Telecom</dd>
       </div>
       <div>
         <dt>Looking for</dt>
-        <dd>Senior AI/ML engineering and architecture roles across the UAE</dd>
+        <dd>Senior AI/ML engineering and architecture roles in the UAE</dd>
       </div>
       <div>
         <dt>Available</dt>
-        <dd>Serving notice — free from mid-October 2026</dd>
+        <dd>Immediately, based in Dubai</dd>
       </div>
     </dl>
   </div>
@@ -278,127 +278,156 @@
 
   <section id="work" class="wrap">
     <div class="head">
-      <h2>Work in production</h2>
-      <p>Measured against live volume</p>
+      <h2>Work</h2>
+      <p>Most recent first</p>
     </div>
 
     <article class="entry">
-      <p class="when">Oct 2025 — now</p>
+      <p class="when">Oct 2025 &ndash; Sep 2026</p>
       <h3>TranslationAI</h3>
       <p class="client">Optum and UnitedHealth Group, via Wipro</p>
-      <p class="what">Optum's in-house replacement for a manual, vendor-dependent translation process running at roughly 10,000 documents a day. Machine translation reaches 70&ndash;75% formatting fidelity on its own; I own the layer that finds where it diverges from the source.</p>
-      <p class="outcome">Turnaround cut from <b>5&ndash;6 days</b> to <b>about one day</b>, of which the pipeline itself takes under an hour and the rest is HIPAA-mandated human review. Cleared AIRB enterprise governance review; phase one covers about <b>20%</b> of volume on a staged ramp.</p>
+      <p class="what">Optum's in-house replacement for a vendor translation process (~10,000 documents/day). I owned the layer that finds formatting differences between source and translated PDFs.</p>
+      <p class="outcome">Turnaround dropped from <b>5&ndash;6 days</b> to <b>about 1 day</b>: the pipeline takes under an hour per document and the rest is mandatory human review. Phase one covers <b>~20%</b> of volume and has cleared AIRB review.</p>
       <ul class="detail">
-        <li>Hybrid segment alignment across source and translated PDFs, weighting Gemini embedding similarity at 90% against spatial IoU at 10%, so one-to-many, many-to-one, and cross-page reflow all survive the match.</li>
-        <li>Parallel vision-LLM agents drawn from two model families — GPT-5.1 and Gemini 3.1 Pro — because a single family's failure modes correlate. They cover weight and style, font size, indentation, missing content, pagination, image placement, and headers and footers.</li>
-        <li>Tuned with F-beta at &beta;=2, weighting recall over precision: a missed formatting error in a HIPAA-governed document costs more than a false alarm. Validated against language-validator labels on 3,000 documents at 92% recall against a 92% target, and 76% precision against a 75% floor set to protect reviewer capacity.</li>
+        <li>Built the agent orchestration on Temporal, with Azure Service Bus ingestion (session ordering, dead-letter queue, allow-listed triggers), retries, heartbeats and fail-closed review gates.</li>
+        <li>Aligned source and translated paragraphs using Gemini embedding similarity (90%) and spatial IoU (10%), including one-to-many, many-to-one and cross-page cases.</li>
+        <li>Ran parallel Vision LLM agents (GPT-5.1 and Gemini 3.1 Pro) for logo fidelity (count, shape, colour, proportions), bold/italic/underline, font size, indentation, missing content, pagination, images and header/footer.</li>
+        <li>Tuned for recall with F-beta (&beta;=2): 92% recall and 76% precision on 3,000 SME-labelled documents, against a 92% recall target and 75% precision floor.</li>
       </ul>
       <div class="initiative">
-        <h4>Nano Banana image-based fast path <span>independent initiative</span></h4>
-        <p>Outside the brief, I proposed and built a second pipeline using Google's Nano Banana image-generation model for short structured documents — invoices and bills of five pages or fewer — where whole-page regeneration beats segment-level discrepancy detection. Turnaround fell from <b>2&ndash;3 days</b> to <b>4&ndash;5 hours</b> across roughly <b>1,000</b> documents a day.</p>
+        <h4>Nano Banana fast path <span>own initiative</span></h4>
+        <p>Proposed and built a Nano Banana (Gemini image generation) fast path for invoices and bills of up to 3 pages: turnaround cut from <b>2&ndash;3 days</b> to <b>4&ndash;5 hours</b> on <b>~600&ndash;700</b> documents/day (peak ~1,000).</p>
       </div>
-      <p class="stack">GPT-5.1 · Gemini 3.1 Pro · Nano Banana · Gemini embeddings · PyMuPDF · Python · multi-agent orchestration on model APIs</p>
+      <p class="stack">GPT-5.1 · Gemini 3.1 Pro · Nano Banana · Gemini embeddings · Temporal · Azure Service Bus · PyMuPDF · Python</p>
     </article>
 
     <article class="entry">
-      <p class="when">Sep 2023 — Oct 2025</p>
+      <p class="when">Sep 2025 &ndash; Nov 2025</p>
+      <h3>NGS Agent</h3>
+      <p class="client">UnitedHealth Group, via Wipro · proof of concept</p>
+      <p class="what">Proof of concept of a conversational AI agent for UHG SMEs who work across hundreds of SOPs.</p>
+      <ul class="detail">
+        <li>Built a RAG pipeline with LangChain: SOPs indexed in ChromaDB, retrieved by semantic search and answered by GPT-5 in a multi-turn chat.</li>
+      </ul>
+      <p class="stack">RAG · LangChain · ChromaDB · GPT-5 · Python</p>
+    </article>
+
+    <article class="entry">
+      <p class="when">Sep 2023 &ndash; Oct 2025</p>
       <h3>Dental Appeal Triaging</h3>
       <p class="client">UnitedHealth Group, via Wipro</p>
-      <p class="what">HIPAA-compliant production system that registers dental claim appeals end to end: reading scanned paperwork, extracting the clinical and administrative fields, checking attachments, and validating against the claims database.</p>
-      <p class="outcome"><b>2,000&ndash;2,500</b> documents a day at <b>92%</b> automation and <b>95%</b> accuracy. Live in production and handed over to a dedicated maintainer.</p>
+      <p class="what">Production system that registers dental claim appeals.</p>
+      <p class="outcome"><b>2,000&ndash;2,500</b> documents/day, <b>92%</b> automation, <b>95%</b> accuracy. Now run by a dedicated maintainer.</p>
       <ul class="detail">
-        <li>Hybrid extraction that spends money in proportion to difficulty: regex with fuzzy matching for structured fields, transformer-embedding classification in ChromaDB over 6,000 labelled documents, and an LLM narrative-understanding step held back for genuinely ambiguous cases.</li>
-        <li>Airflow DAG orchestration covering ingestion, Azure OCR, ML extraction, database validation, and retry handling.</li>
-        <li>X-ray attachment detection with a CNN in TensorFlow/Keras at 97% F1, trained on 70% historical data and 30% augmented data for generalisation.</li>
-        <li>Grafana dashboards tracking daily accuracy in production, so drift surfaces before users report it.</li>
+        <li>Extracted fields with regex and fuzzy matching, classified pages with sentence embeddings in ChromaDB (6,000 labelled documents), and used an LLM only for unclear narratives.</li>
+        <li>Built the Airflow DAGs for ingestion, Azure OCR, extraction, database validation and retries.</li>
+        <li>Trained a CNN (TensorFlow/Keras) to detect X-ray attachments: 97% F1, on 70% historical UHG data and 30% augmented data.</li>
+        <li>Set up Grafana dashboards to track daily accuracy in production.</li>
       </ul>
       <p class="stack">Azure OCR · ChromaDB · Sentence Transformers · TensorFlow/Keras · Airflow · Grafana · Python</p>
     </article>
 
     <article class="entry">
-      <p class="when">Jan 2024 — Jan 2026</p>
+      <p class="when">Jan 2024 &ndash; Jan 2026</p>
       <h3>Email Routing</h3>
       <p class="client">UnitedHealth Group, via Wipro</p>
-      <p class="what">LLM-based intent classification and routing for inbound member email — grievances, complaints, and plan queries — replacing manual triage. Built and run in parallel with my primary delivery.</p>
-      <p class="outcome"><b>98%</b> routing accuracy across roughly <b>700</b> emails a day.</p>
+      <p class="what">LLM-based intent classification and routing for member emails (grievances, complaints, plan queries), replacing manual triage.</p>
+      <p class="outcome"><b>98%</b> routing accuracy on <b>~700</b> emails/day.</p>
       <ul class="detail">
-        <li>Mailbox ingestion through the Microsoft Graph API, pulling messages and thread metadata straight from the enterprise mail system.</li>
-        <li>Full thread history assembled before classification, since intent is usually set by an earlier message rather than the latest reply.</li>
-        <li>Classified intent matched against routing rules held in Postgres, so business teams can change routing without a redeploy.</li>
+        <li>Pulled emails and thread history through Microsoft Graph API and classified each email using its full thread.</li>
+        <li>Kept routing rules in Postgres so business teams can change them without a redeploy.</li>
+        <li>Shipped to production as Docker containers on Azure, built and deployed by GitHub Actions from release branches.</li>
       </ul>
-      <p class="stack">LLM classification · Microsoft Graph API · PostgreSQL · Python</p>
+      <p class="stack">LLM classification · Microsoft Graph API · PostgreSQL · Docker · GitHub Actions · Azure · Python</p>
     </article>
 
     <article class="entry">
-      <p class="when">Jul 2021 — Aug 2023</p>
+      <p class="when">Jul 2021 &ndash; Aug 2023</p>
       <h3>CPBot</h3>
       <p class="client">British Telecom, via Wipro</p>
-      <p class="what">Real-time next-best-action engine guiding support specialists through standard operating procedures. Classical collaborative filtering, built before the LLM era and still the right tool for the problem.</p>
-      <p class="outcome"><b>45%</b> reduction in procedural deviation across BT's support organisation.</p>
+      <p class="what">Collaborative-filtering recommendation engine that guided BT support staff through standard procedures.</p>
+      <p class="outcome">Reduced procedural deviation by <b>45%</b>.</p>
       <ul class="detail">
-        <li>User-action event streams consumed from Kafka, stored in CouchDB, and transformed for downstream modelling.</li>
-        <li>Item-item and user-user similarity against a reference cohort of the top five performers, surfacing the next action in real time.</li>
-        <li>Per-specialist deviation analytics so team leaders could find and coach the people drifting past threshold.</li>
+        <li>Consumed user-action events from Kafka, stored them in CouchDB and prepared them for modelling.</li>
+        <li>Recommended next steps in real time using item-item and user-user similarity against the top 5 performers.</li>
+        <li>Built a per-SME deviation dashboard for team leaders.</li>
       </ul>
       <p class="stack">Kafka · CouchDB · collaborative filtering · Python</p>
     </article>
 
     <article class="entry">
-      <p class="when">Sep 2020 — Jun 2021</p>
+      <p class="when">Sep 2020 &ndash; Jun 2021</p>
       <h3>Rolling Credits</h3>
-      <p class="client">HyperDimension, for DCafe OTT</p>
-      <p class="what">Multi-model video intelligence platform giving an OTT catalogue scene-level understanding for ad targeting: MTCNN actor face detection in PyTorch with character detail, YOLOv4 brand logo detection trained on a custom set in C/Darknet, and DELF landmark recognition — each result timestamped, so advertisers could target the moment rather than the title.</p>
-      <p class="outcome"><b>90%</b> overall F1 across the model set.</p>
-      <p class="stack">MTCNN · PyTorch · YOLOv4 · Darknet · Google DELF · OpenCV</p>
+      <p class="client">HyperDimension Pvt Ltd, for DCafe OTT</p>
+      <p class="what">Video intelligence for ad targeting on an OTT platform.</p>
+      <p class="outcome"><b>90%</b> overall F1.</p>
+      <ul class="detail">
+        <li>Detected actor faces with MTCNN (PyTorch), brand logos with YOLOv4 fine-tuned on a custom logo dataset (C/Darknet), and landmarks with Google DELF.</li>
+        <li>Timestamped each detection so ads could be matched to specific scenes.</li>
+      </ul>
+      <p class="stack">MTCNN · PyTorch · YOLOv4 · Darknet · Google DELF · fine-tuning</p>
     </article>
 
     <article class="entry">
-      <p class="when">May 2019 — Sep 2020</p>
+      <p class="when">May 2019 &ndash; Sep 2020</p>
       <h3>Ticket Tagging</h3>
-      <p class="client">Applied AI, for CometChat</p>
-      <p class="what">Multi-label classifier routing support tickets across platforms — Android, iOS, web, Ionic hybrid — and product areas including video and audio calling, WebRTC, and chat SDKs.</p>
-      <p class="outcome"><b>93%</b> of manual triage automated, deployed to production.</p>
-      <p class="stack">TF-IDF · one-vs-rest logistic regression · scikit-learn · Python</p>
+      <p class="client">Applied AI (remote), for CometChat</p>
+      <p class="what">NLP ticket classifier for support tickets.</p>
+      <p class="outcome">In production, automating <b>93%</b> of manual triage.</p>
+      <ul class="detail">
+        <li>TF-IDF features with a One-vs-Rest logistic regression classifier.</li>
+        <li>Classes covered platforms (Android, iOS, Web, Ionic) and product areas (voice/video calling, WebRTC, chat SDKs).</li>
+      </ul>
+      <p class="stack">NLP · TF-IDF · one-vs-rest logistic regression · scikit-learn · Python</p>
     </article>
 
     <article class="entry">
-      <p class="when">2015 — 2018</p>
-      <h3>Android development</h3>
+      <p class="when">Apr 2015 &ndash; Dec 2018</p>
+      <h3>Earlier work</h3>
       <p class="client">Inscripts, Intelgain Technologies, Sanda Services</p>
-      <p class="what">Three years shipping consumer and enterprise Android applications before moving into machine learning.</p>
+      <p class="what">Android and software engineering before moving into machine learning.</p>
+      <ul class="detail">
+        <li>Android Developer, Sanda Services · Jan 2018 &ndash; Dec 2018</li>
+        <li>Android Developer, Intelgain Technologies · May 2017 &ndash; Dec 2017</li>
+        <li>Associate Software Engineer, Inscripts Pvt. Ltd · Apr 2015 &ndash; Apr 2017</li>
+      </ul>
     </article>
   </section>
 
   <section id="toolkit" class="wrap">
     <div class="head">
       <h2>Toolkit</h2>
-      <p>Roughly in order of production time</p>
+      <p>Grouped by area</p>
     </div>
 
     <div class="cols">
       <div class="group">
-        <h3>LLM and agents</h3>
-        <p>Multi-agent orchestration built directly on model APIs, reflection agents, vision LLMs, prompt engineering, structured output, evaluation design around precision and recall trade-offs. Google ADK, LangChain.</p>
+        <h3>LLM, GenAI &amp; agents</h3>
+        <p>Generative AI, agentic AI, multi-agent orchestration, RAG, LangChain, conversational AI, Vision LLMs (GPT-5.1, Gemini 3.1 Pro), reflection agents, human-in-the-loop review, prompt engineering, structured output, LLM evaluation (precision/recall, F-beta), Google ADK.</p>
       </div>
       <div class="group">
-        <h3>ML and computer vision</h3>
-        <p>TensorFlow and Keras, CNNs, object detection with YOLOv4 and Darknet, face detection with MTCNN and PyTorch, scikit-learn, TF-IDF, logistic regression.</p>
+        <h3>Orchestration, MLOps &amp; infrastructure</h3>
+        <p>Temporal, Azure Service Bus, Docker, Airflow, FastAPI, PostgreSQL, microservices, REST APIs, Jenkins, GitHub Actions, CI/CD, Grafana monitoring.</p>
       </div>
       <div class="group">
-        <h3>Retrieval and data</h3>
-        <p>Sentence Transformers, Gemini embeddings, ChromaDB, semantic retrieval, SQL, Pandas, NumPy.</p>
+        <h3>Cloud</h3>
+        <p>Azure (Service Bus, Document Intelligence, OCR, Cognitive Services, RBAC), Google Cloud (Vertex AI, Gemini, Translation API).</p>
       </div>
       <div class="group">
-        <h3>Languages and frameworks</h3>
-        <p>Python, SQL, FastAPI, PyMuPDF, REST APIs, microservices, Microsoft Graph API.</p>
+        <h3>ML, deep learning &amp; NLP</h3>
+        <p>TensorFlow/Keras, PyTorch, CNNs, NLP (intent and text classification), computer vision (YOLOv4, MTCNN), model fine-tuning (YOLOv4 on custom data), scikit-learn, TF-IDF, logistic regression.</p>
       </div>
       <div class="group">
-        <h3>Cloud and MLOps</h3>
-        <p>Azure Cognitive Services and OCR, Google Cloud Translation API and Gemini, Airflow, Jenkins, CI/CD pipelines, production deployment, Grafana monitoring, Docker.</p>
+        <h3>Retrieval &amp; data</h3>
+        <p>Sentence Transformers, Gemini embeddings, ChromaDB, semantic retrieval, Kafka, SQL, Pandas, NumPy.</p>
+      </div>
+      <div class="group">
+        <h3>Programming</h3>
+        <p>Python, SQL, pytest, PyMuPDF, Microsoft Graph API.</p>
       </div>
       <div class="group">
         <h3>Domain</h3>
-        <p>Healthcare AI, insurance claims, HIPAA compliance, enterprise AI governance through AI and ML review boards, telecom AI, OTT media AI.</p>
+        <p>Healthcare AI, insurance claims, HIPAA compliance, enterprise AI governance (AIRB/MLRB), telecom, OTT media.</p>
       </div>
     </div>
   </section>
@@ -429,16 +458,15 @@
 <div class="band" id="contact">
   <div class="outro wrap">
     <h2>Let's talk about what you're building.</h2>
-    <p>I am looking for senior AI/ML engineering roles across the UAE, and I am serving notice now. Email reaches me fastest.</p>
+    <p>I'm looking for senior AI/ML engineering roles in the UAE and can join immediately. Email reaches me fastest.</p>
     <a class="mail" href="mailto:pranaysawant22@gmail.com">pranaysawant22@gmail.com</a>
     <ul class="elsewhere">
       <li><a href="https://www.linkedin.com/in/pranay-sawant-7332b3a1">LinkedIn</a></li>
       <li><a href="https://github.com/pranaysawant">GitHub</a></li>
-      <!-- Drop the PDF into this repo and uncomment:
-      <li><a href="Pranay_Sawant_Resume.pdf">Download CV</a></li> -->
+      <li><a href="Pranay_Sawant_Resume.pdf">Download CV</a></li>
     </ul>
   </div>
-  <p class="colophon wrap">Pranay Sawant — Senior AI/ML Engineer, healthcare and enterprise AI</p>
+  <p class="colophon wrap">Pranay Sawant · Senior AI/ML Engineer</p>
 </div>
 
 </body>
